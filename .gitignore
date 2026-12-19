@@ -1,0 +1,5 @@
+testdata/js/node_modules/
+testdata/js/package-lock.json
+examples/static-site/search-index.json
+*.test
+*.out
