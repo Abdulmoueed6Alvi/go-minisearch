@@ -1,0 +1,9 @@
+{
+  "name": "go-minisearch-js-compat",
+  "private": true,
+  "description": "Runs the same queries in MiniSearch (JavaScript) so the Go tests can compare results.",
+  "type": "module",
+  "dependencies": {
+    "minisearch": "7.2.0"
+  }
+}
