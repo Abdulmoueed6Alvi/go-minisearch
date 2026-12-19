@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Search built in Go, run in the browser</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h1>Search</h1>
+  <input id="q" type="search" placeholder="Try: instal, modules, static" autofocus>
+  <ul id="results"></ul>
+  <script type="module">
+    import MiniSearch from 'https://cdn.jsdelivr.net/npm/minisearch@7.2.0/+esm'
+
+    const json = await (await fetch('search-index.json')).text()
+    // Same options as in main.go.
+    const ms = MiniSearch.loadJSON(json, { fields: ['title', 'body'], storeFields: ['title', 'url'] })
+
+    const input = document.getElementById('q')
+    const list = document.getElementById('results')
+    input.addEventListener('input', () => {
+      list.replaceChildren()
+      for (const r of ms.search(input.value, { prefix: true, fuzzy: 0.2 })) {
+        const li = document.createElement('li')
+        const a = document.createElement('a')
+        a.href = r.url
+        a.textContent = r.title
+        li.append(a)
+        list.append(li)
+      }
+    })
+  </script>
+</body>
+</html>
